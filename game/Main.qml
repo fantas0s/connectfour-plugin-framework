@@ -1,0 +1,55 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+Window {
+    width: 640
+    height: 480
+    visible: true
+    title: qsTr("Connect Four")
+
+    PluginScanner {
+        id: _scanner
+    }
+
+    ColumnLayout {
+        anchors.fill: parent
+        RowLayout {
+            Layout.fillWidth: true
+            Button {
+                text: qsTr("Load plugins")
+                onClicked: _scanner.loadPlugins()
+            }
+            Label {
+                Layout.fillWidth: true
+                horizontalAlignment: Label.AlignLeft
+                text: _scanner.loadingState
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+
+            ComboBox {
+                model: _scanner.nameList
+                onCurrentIndexChanged: _scanner.leftIndex = currentIndex
+            }
+
+            ComboBox {
+                model: _scanner.nameList
+                onCurrentIndexChanged: _scanner.rightIndex = currentIndex
+            }
+
+            Button {
+                text: qsTr("Play!")
+                enabled: _game.loaded
+                onClicked: _game.start()
+            }
+        }
+        Game {
+            id: _game
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            pluginPaths: _scanner.pluginPaths
+        }
+    }
+}
