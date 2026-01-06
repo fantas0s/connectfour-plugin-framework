@@ -1,0 +1,6 @@
+{
+  "name": "Hold Until Move Plugin",
+  "version": "1.0",
+  "vendor": "ConnectFourDemo",
+  "description": "Holds until timeout, then makes a random move."
+}

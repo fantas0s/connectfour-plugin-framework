@@ -12,15 +12,11 @@ public:
     using MoveCallback = void (*)(int, QVariant);
     virtual ~ConnectFourPluginInterface() = default;
 
-    // Display information the host can show before loading.
-    virtual QString displayName() const = 0;
-    virtual QString description() const = 0;
-
-    // current game state and callback method
+    // current game state, this instance type and callback method. Must call cbFunc() before exit, if valid moves exist.
     virtual void run(const QList<QVariantList> &input, const QVariant &ownType, MoveCallback cbFunc)
         = 0;
 
-    // direct connection, *must* return immediately and break the ongoing run(), calling move()
+    // direct connection, *must* call cbFunc(), break the ongoing run() and return immediately.
     virtual void timeout() = 0;
 };
 

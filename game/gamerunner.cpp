@@ -1,5 +1,5 @@
 #include "gamerunner.h"
-#include "connectfourplugin.h"
+#include "../interface/connectfourplugin.h"
 #include "gametablemodel.h"
 
 #include <QColor>

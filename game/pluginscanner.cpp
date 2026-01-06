@@ -1,5 +1,5 @@
 #include "pluginscanner.h"
-#include "connectfourplugin.h"
+#include "../interface/connectfourplugin.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -76,7 +76,7 @@ void PluginScanner::loadPlugins()
 {
     m_nameList.clear();
     m_pluginInfos.clear();
-    QDir pluginsDir(QCoreApplication::applicationDirPath() + "/plugins");
+    QDir pluginsDir(QCoreApplication::applicationDirPath() + "/../connectfour_plugins");
     if (!pluginsDir.exists()) {
         m_loadingState = tr("No plugins directory found at: %1").arg(pluginsDir.absolutePath());
     } else {

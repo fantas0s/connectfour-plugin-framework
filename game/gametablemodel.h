@@ -7,7 +7,6 @@
 class GameTableModel : public QAbstractTableModel
 {
     Q_OBJECT
-    QML_ELEMENT
 public:
     enum class Roles { Color = Qt::ItemDataRole::UserRole, Valid };
     GameTableModel(QList<QVariantList> initialState);

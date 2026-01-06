@@ -25,7 +25,7 @@ target_sources(connectfourplugin_random
 
 target_link_libraries(connectfourplugin_random PRIVATE Qt6::Core)
 
-set(plugin_out "${CMAKE_BINARY_DIR}/plugins")
+set(plugin_out "${CMAKE_BINARY_DIR}/../connectfour_plugins")
 set_target_properties(connectfourplugin_random PROPERTIES
   LIBRARY_OUTPUT_DIRECTORY "${plugin_out}"
   RUNTIME_OUTPUT_DIRECTORY "${plugin_out}"
