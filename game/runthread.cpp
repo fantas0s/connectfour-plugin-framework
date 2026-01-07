@@ -2,11 +2,10 @@
 
 #include <QPluginLoader>
 
-RunThread::RunThread(QObject *parent,
-                     QStringView filePath,
+RunThread::RunThread(QStringView filePath,
                      const QList<QVariantList> &gameState,
                      const QVariant &type)
-    : QThread{parent}
+    : QThread{nullptr}
     , m_filePath{filePath}
     , m_gameState{gameState}
     , m_type{type}

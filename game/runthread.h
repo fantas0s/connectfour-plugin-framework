@@ -7,10 +7,7 @@ class RunThread : public QThread
 {
     Q_OBJECT
 public:
-    RunThread(QObject *parent,
-              QStringView filePath,
-              const QList<QVariantList> &gameState,
-              const QVariant &type);
+    RunThread(QStringView filePath, const QList<QVariantList> &gameState, const QVariant &type);
     void timeoutReceived();
 
 signals:

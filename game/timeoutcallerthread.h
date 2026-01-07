@@ -6,7 +6,7 @@
 class TimeoutCallerThread : public QThread
 {
 public:
-    explicit TimeoutCallerThread(QObject *parent, RunThread *runThread);
+    explicit TimeoutCallerThread(RunThread *runThread);
 
 protected:
     void run() override;

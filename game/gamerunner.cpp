@@ -101,7 +101,6 @@ void GameRunner::pluginHandlerFinished(int column)
     const auto validMove = applyMove(column);
     if (validMove) {
         if (!gameWinner().isNull()) {
-            qDebug() << "Winner found, declaring winner.";
             m_gameState = tr("%1 wins!").arg(activePlayer());
             emit gameStateChanged();
             m_gameRunning = false;
@@ -110,14 +109,13 @@ void GameRunner::pluginHandlerFinished(int column)
             m_leftTurn = !m_leftTurn;
             doNextMove();
         } else {
-            qDebug() << "Grid full, declaring draw.";
             m_gameState = tr("No more moves, draw!");
             emit gameStateChanged();
             m_gameRunning = false;
             emit gameRunningChanged();
         }
     } else {
-        qDebug() << "No move, declaring winner.";
+        qWarning() << "No move from plugin, declaring winner.";
         m_gameState = tr("%1 did not make a move, %2 wins!").arg(activePlayer()).arg(waitingPlayer());
         emit gameStateChanged();
         m_gameRunning = false;

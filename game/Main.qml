@@ -12,44 +12,47 @@ Window {
         id: _scanner
     }
 
-    ColumnLayout {
+    Pane {
         anchors.fill: parent
-        RowLayout {
-            Layout.fillWidth: true
-            Button {
-                text: qsTr("Load plugins")
-                onClicked: _scanner.loadPlugins()
-            }
-            Label {
+        ColumnLayout {
+            anchors.fill: parent
+            RowLayout {
                 Layout.fillWidth: true
-                horizontalAlignment: Label.AlignLeft
-                text: _scanner.loadingState
+                Button {
+                    text: qsTr("Load plugins")
+                    onClicked: _scanner.loadPlugins()
+                }
+                Label {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Label.AlignLeft
+                    text: _scanner.loadingState
+                }
             }
-        }
-        RowLayout {
-            Layout.fillWidth: true
+            RowLayout {
+                Layout.fillWidth: true
 
-            ComboBox {
-                model: _scanner.nameList
-                onCurrentIndexChanged: _scanner.leftIndex = currentIndex
-            }
+                ComboBox {
+                    model: _scanner.nameList
+                    onCurrentIndexChanged: _scanner.leftIndex = currentIndex
+                }
 
-            ComboBox {
-                model: _scanner.nameList
-                onCurrentIndexChanged: _scanner.rightIndex = currentIndex
-            }
+                ComboBox {
+                    model: _scanner.nameList
+                    onCurrentIndexChanged: _scanner.rightIndex = currentIndex
+                }
 
-            Button {
-                text: qsTr("Play!")
-                enabled: _game.loaded && !_game.running
-                onClicked: _game.start()
+                Button {
+                    text: qsTr("Play!")
+                    enabled: _game.loaded && !_game.running
+                    onClicked: _game.start()
+                }
             }
-        }
-        Game {
-            id: _game
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-            pluginPaths: _scanner.pluginPaths
+            Game {
+                id: _game
+                Layout.fillHeight: true
+                Layout.fillWidth: true
+                pluginPaths: _scanner.pluginPaths
+            }
         }
     }
 }

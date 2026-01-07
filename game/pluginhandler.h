@@ -20,14 +20,17 @@ signals:
     void finished(int column);
 
 private slots:
+    void runThreadFinished();
     void timeoutThreadFinished();
     void moveFromWorker(int column, QVariant type);
 
 private:
     void timerEvent(QTimerEvent *event) override;
-    RunThread m_runThread;
-    QScopedPointer<QThread> m_timeoutThread;
+    void killRunThreadIfRunning();
+    RunThread *m_runThread;
+    QThread *m_timeoutThread{nullptr};
     qsizetype m_columnCount;
     std::optional<int> m_moveColumn;
     int m_timerId{0};
+    bool m_runTimedOut{false};
 };

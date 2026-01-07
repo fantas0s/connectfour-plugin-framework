@@ -1,7 +1,7 @@
 #include "timeoutcallerthread.h"
 
-TimeoutCallerThread::TimeoutCallerThread(QObject *parent, RunThread *runThread)
-    : QThread{parent}
+TimeoutCallerThread::TimeoutCallerThread(RunThread *runThread)
+    : QThread{nullptr}
     , m_runThread{runThread}
 {}
 
