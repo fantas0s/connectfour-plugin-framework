@@ -3,11 +3,10 @@
 #include <QRandomGenerator>
 #include <QThread>
 
-void NullPlugin::run(const QList<QVariantList> &input, const QVariant &ownType, MoveCallback cbFunc)
+void NullPlugin::run(const QList<QVariantList> &input, const QVariant &ownType)
 {
     Q_UNUSED(input)
     Q_UNUSED(ownType)
-    Q_UNUSED(cbFunc)
 }
 
-void NullPlugin::timeout() {}
+void NullPlugin::timeoutReceived() {}

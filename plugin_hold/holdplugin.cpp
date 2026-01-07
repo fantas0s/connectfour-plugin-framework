@@ -3,7 +3,7 @@
 #include <QRandomGenerator>
 #include <QThread>
 
-void HoldPlugin::run(const QList<QVariantList> &input, const QVariant &ownType, MoveCallback cbFunc)
+void HoldPlugin::run(const QList<QVariantList> &input, const QVariant &ownType)
 {
     const auto columnCount = input.size();
     QList<qsizetype> nonFullColumns;
@@ -21,12 +21,12 @@ void HoldPlugin::run(const QList<QVariantList> &input, const QVariant &ownType, 
     // Do move
     if (!nonFullColumns.empty()) {
         const auto selectedColumn = QRandomGenerator::global()->bounded(nonFullColumns.size());
-        cbFunc(selectedColumn, ownType);
+        emit movePerformed(selectedColumn, ownType);
     }
     m_finished = true;
 }
 
-void HoldPlugin::timeout()
+void HoldPlugin::timeoutReceived()
 {
     QMutexLocker lock(&m_mutex);
     m_timedOut = true;

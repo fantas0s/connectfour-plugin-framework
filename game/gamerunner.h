@@ -1,6 +1,7 @@
 #ifndef GAMERUNNER_H
 #define GAMERUNNER_H
 #include "gametablemodel.h"
+#include "pluginhandler.h"
 
 #include <QAbstractItemModel>
 #include <QObject>
@@ -24,12 +25,15 @@ public:
 signals:
     void pluginPathsChanged();
 
+private slots:
+    void pluginHandlerFinished(int column);
+
 private:
     std::unique_ptr<GameTableModel> m_tableModel;
     QStringList m_pluginPaths;
-    std::unique_ptr<QPluginLoader> m_leftPlugin;
-    std::unique_ptr<QPluginLoader> m_rightPlugin;
+    std::unique_ptr<PluginHandler> m_runningPlugin;
     QList<QVariantList> m_gameTable;
+    bool m_leftTurn{true};
     static const QVariant m_leftColor;
     static const QVariant m_rightColor;
 };

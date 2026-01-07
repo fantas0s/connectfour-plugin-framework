@@ -3,9 +3,7 @@
 #include <QRandomGenerator>
 #include <QThread>
 
-void RandomStrategyPlugin::run(const QList<QVariantList> &input,
-                               const QVariant &ownType,
-                               MoveCallback cbFunc)
+void RandomStrategyPlugin::run(const QList<QVariantList> &input, const QVariant &ownType)
 {
     const auto columnCount = input.size();
     QList<qsizetype> nonFullColumns;
@@ -20,13 +18,13 @@ void RandomStrategyPlugin::run(const QList<QVariantList> &input,
     }
     if (!nonFullColumns.empty()) {
         const auto selectedColumn = QRandomGenerator::global()->bounded(nonFullColumns.size());
-        cbFunc(selectedColumn, ownType);
+        emit movePerformed(selectedColumn, ownType);
     }
     QMutexLocker lock(&m_mutex);
     m_finished = true;
 }
 
-void RandomStrategyPlugin::timeout()
+void RandomStrategyPlugin::timeoutReceived()
 {
     QMutexLocker lock(&m_mutex);
     m_timedOut = true;

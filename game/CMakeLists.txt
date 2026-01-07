@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 REQUIRED COMPONENTS Quick)
 find_package(Qt6 REQUIRED COMPONENTS Core)
 find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -19,12 +20,22 @@ qt_add_qml_module(appconnectfour_game
     VERSION 1.0
     QML_FILES
         Main.qml
-        SOURCES pluginscanner.h pluginscanner.cpp
-        SOURCES ../interface/connectfourplugin.h
-        QML_FILES Game.qml
-        SOURCES gamerunner.h gamerunner.cpp
-        SOURCES gametablemodel.h gametablemodel.cpp
-        QML_FILES TableDelegate.qml
+        Game.qml
+        TableDelegate.qml
+    SOURCES
+        ../interface/connectfourplugin.h
+        pluginscanner.h
+        pluginscanner.cpp
+        gamerunner.h
+        gamerunner.cpp
+        gametablemodel.h
+        gametablemodel.cpp
+        pluginhandler.h
+        pluginhandler.cpp
+        runthread.h
+        runthread.cpp
+        timeoutcallerthread.h
+        timeoutcallerthread.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -41,6 +52,7 @@ set_target_properties(appconnectfour_game PROPERTIES
 target_link_libraries(appconnectfour_game
     PRIVATE Qt6::Quick
 )
+target_link_libraries(appconnectfour_game PRIVATE Qt6::Core)
 target_link_libraries(appconnectfour_game PRIVATE Qt6::Core)
 target_link_libraries(appconnectfour_game PRIVATE Qt6::Core)
 
