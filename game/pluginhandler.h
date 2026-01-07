@@ -1,6 +1,7 @@
 #pragma once
 #include "runthread.h"
 
+#include <QMutex>
 #include <QObject>
 #include <QVariant>
 
@@ -25,6 +26,7 @@ private slots:
     void moveFromWorker(int column, QVariant type);
 
 private:
+    QMutex m_mutex;
     void timerEvent(QTimerEvent *event) override;
     void killRunThreadIfRunning();
     RunThread *m_runThread;
