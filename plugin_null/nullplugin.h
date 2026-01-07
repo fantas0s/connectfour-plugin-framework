@@ -1,9 +1,6 @@
 #pragma once
 #include "../interface/connectfourplugin.h"
 
-#include <QMutex>
-#include <QObject>
-
 class NullPlugin : public ConnectFourPluginInterface
 {
     Q_OBJECT

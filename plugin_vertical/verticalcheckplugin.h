@@ -2,7 +2,6 @@
 #include "../interface/connectfourplugin.h"
 
 #include <QMutex>
-#include <QObject>
 
 class VerticalCheckPlugin : public ConnectFourPluginInterface
 {
