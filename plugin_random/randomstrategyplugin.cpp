@@ -18,7 +18,7 @@ void RandomStrategyPlugin::run(const QList<QVariantList> &input, const QVariant 
     }
     if (!nonFullColumns.empty()) {
         const auto selectedColumn = QRandomGenerator::global()->bounded(nonFullColumns.size());
-        emit movePerformed(selectedColumn, ownType);
+        emit movePerformed(nonFullColumns.at(selectedColumn), ownType);
     }
     QMutexLocker lock(&m_mutex);
     m_finished = true;

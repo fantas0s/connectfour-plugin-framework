@@ -20,7 +20,6 @@ signals:
     void finished(int column);
 
 private slots:
-    void runThreadFinished();
     void timeoutThreadFinished();
     void moveFromWorker(int column, QVariant type);
 

@@ -41,7 +41,7 @@ Window {
 
             Button {
                 text: qsTr("Play!")
-                enabled: _game.loaded
+                enabled: _game.loaded && !_game.running
                 onClicked: _game.start()
             }
         }

@@ -1,5 +1,6 @@
 #ifndef PLUGINSCANNER_H
 #define PLUGINSCANNER_H
+#include "plugininfo.h"
 
 #include <QJsonObject>
 #include <QObject>
@@ -36,14 +37,6 @@ public slots:
     void loadPlugins();
 
 private:
-    struct PluginInfo
-    {
-        QString filePath{};
-        QString displayName{};
-        QString description{};
-        QString iid{};
-        QJsonObject rawMeta{};
-    };
     std::optional<int> m_leftIndex;
     std::optional<int> m_rightIndex;
     QString m_loadingState;

@@ -7,5 +7,6 @@ TimeoutCallerThread::TimeoutCallerThread(QObject *parent, RunThread *runThread)
 
 void TimeoutCallerThread::run()
 {
-    m_runThread->timeoutReceived();
+    if (m_runThread)
+        m_runThread->timeoutReceived();
 }

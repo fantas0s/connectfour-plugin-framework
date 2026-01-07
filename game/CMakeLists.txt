@@ -36,6 +36,7 @@ qt_add_qml_module(appconnectfour_game
         runthread.cpp
         timeoutcallerthread.h
         timeoutcallerthread.cpp
+        plugininfo.h
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

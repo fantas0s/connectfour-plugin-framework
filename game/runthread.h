@@ -5,6 +5,7 @@
 
 class RunThread : public QThread
 {
+    Q_OBJECT
 public:
     RunThread(QObject *parent,
               QStringView filePath,

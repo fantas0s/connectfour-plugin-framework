@@ -1,5 +1,7 @@
 #include "runthread.h"
 
+#include <QPluginLoader>
+
 RunThread::RunThread(QObject *parent,
                      QStringView filePath,
                      const QList<QVariantList> &gameState,
@@ -19,11 +21,19 @@ void RunThread::timeoutReceived()
 
 void RunThread::run()
 {
-    // create plugin loader
-    // set instance() to m_pluginInstance
-    // connect signal to signal (direct connection)
-    // call run()
-    // disconnect signals
-    m_pluginInstance = nullptr;
-    // plugin loader destructor does the rest?
+    QPluginLoader loader(m_filePath);
+    m_pluginInstance = qobject_cast<ConnectFourPluginInterface *>(loader.instance());
+    if (m_pluginInstance) {
+        connect(m_pluginInstance,
+                &ConnectFourPluginInterface::movePerformed,
+                this,
+                &RunThread::moveToPerform,
+                Qt::ConnectionType::DirectConnection);
+        m_pluginInstance->run(m_gameState, m_type);
+        disconnect(m_pluginInstance,
+                   &ConnectFourPluginInterface::movePerformed,
+                   this,
+                   &RunThread::moveToPerform);
+        m_pluginInstance = nullptr;
+    }
 }

@@ -21,7 +21,7 @@ void HoldPlugin::run(const QList<QVariantList> &input, const QVariant &ownType)
     // Do move
     if (!nonFullColumns.empty()) {
         const auto selectedColumn = QRandomGenerator::global()->bounded(nonFullColumns.size());
-        emit movePerformed(selectedColumn, ownType);
+        emit movePerformed(nonFullColumns.at(selectedColumn), ownType);
     }
     m_finished = true;
 }
