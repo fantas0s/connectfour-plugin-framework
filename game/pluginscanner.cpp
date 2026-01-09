@@ -114,6 +114,7 @@ void PluginScanner::loadPlugins()
         if (m_pluginInfos.empty()) {
             m_loadingState = tr("No compatible plugins found.");
         } else {
+            m_pluginInfos.append(PluginInfo{"PLAYER", "Human player", {}, {}, {}});
             m_loadingState = tr("Found %1 plugin(s). Select two and click Load.")
                                  .arg(m_pluginInfos.size());
         }

@@ -6,6 +6,7 @@
 
 static constexpr int s_columns{7};
 static constexpr int s_rows{6};
+static const auto s_playerPluginUrl = QStringLiteral("PLAYER");
 
 const QVariant GameRunner::m_leftColor{QColor{Qt::GlobalColor::red}};
 const QVariant GameRunner::m_rightColor{QColor{Qt::GlobalColor::white}};
@@ -32,23 +33,41 @@ void GameRunner::setPluginPaths(const QStringList &input)
     if (pluginPaths() != input) {
         m_pluginInfos.clear();
         for (const auto &path : input) {
-            QPluginLoader loader(path);
-            const QJsonObject md = loader.metaData(); // not loading
-            const QString iid = md.value("IID").toString();
-            const QJsonObject meta = md.value("MetaData").toObject();
-            const QString name = meta.value("name").toString();
-            const QString desc = meta.value("description").toString();
+            if (path == s_playerPluginUrl) {
+                // Manual player instead of plugin
+                m_pluginInfos.append(PluginInfo{path, "Human player", "Human player", {}, {}});
+            } else {
+                QPluginLoader loader(path);
+                const QJsonObject md = loader.metaData(); // not loading
+                const QString iid = md.value("IID").toString();
+                const QJsonObject meta = md.value("MetaData").toObject();
+                const QString name = meta.value("name").toString();
+                const QString desc = meta.value("description").toString();
 
-            PluginInfo entry;
-            entry.filePath = path;
-            entry.displayName = !name.isEmpty() ? name : QFileInfo(path).baseName();
-            entry.description = desc;
-            entry.iid = iid;
-            entry.rawMeta = meta;
+                PluginInfo entry;
+                entry.filePath = path;
+                entry.displayName = !name.isEmpty() ? name : QFileInfo(path).baseName();
+                entry.description = desc;
+                entry.iid = iid;
+                entry.rawMeta = meta;
 
-            m_pluginInfos.append(entry);
+                m_pluginInfos.append(entry);
+            }
         }
         emit pluginPathsChanged();
+    }
+}
+
+bool GameRunner::invalidMove() const
+{
+    return m_invalidMove;
+}
+
+void GameRunner::setInvalidMove(bool value)
+{
+    if (m_invalidMove != value) {
+        m_invalidMove = value;
+        emit invalidMoveChanged();
     }
 }
 
@@ -71,14 +90,19 @@ QString GameRunner::leftPlayer() const
 {
     if (m_pluginInfos.size() != 2)
         return {};
-    return m_pluginInfos.at(0).displayName;
+    return m_pluginInfos.at(0).description;
 }
 
 QString GameRunner::rightPlayer() const
 {
     if (m_pluginInfos.size() != 2)
         return {};
-    return m_pluginInfos.at(1).displayName;
+    return m_pluginInfos.at(1).description;
+}
+
+bool GameRunner::userInputEnabled() const
+{
+    return m_userInputEnabled;
 }
 
 void GameRunner::start()
@@ -93,6 +117,21 @@ void GameRunner::start()
     m_gameRunning = true;
     emit gameRunningChanged();
     doNextMove();
+}
+
+void GameRunner::userClick(int column)
+{
+    if (m_userInputEnabled) {
+        if (column >= 0 && column < m_gameTable.size() && m_gameTable.at(column).front().isNull()) {
+            // Valid column.
+            m_userInputEnabled = false;
+            emit userInputEnabledChanged();
+            pluginHandlerFinished(column);
+        } else {
+            m_invalidMove = true;
+            emit invalidMoveChanged();
+        }
+    }
 }
 
 void GameRunner::pluginHandlerFinished(int column)
@@ -145,18 +184,26 @@ QString GameRunner::waitingPlayer() const
 
 void GameRunner::doNextMove()
 {
-    m_gameState = tr("%1 is thinking...").arg(activePlayer());
-    emit gameStateChanged();
-    m_runningPlugin.reset();
-    m_runningPlugin = std::make_unique<PluginHandler>(this,
-                                                      m_pluginInfos.at(m_leftTurn ? 0 : 1).filePath,
-                                                      m_gameTable,
-                                                      m_leftTurn ? m_leftColor : m_rightColor);
-    connect(m_runningPlugin.get(),
-            &PluginHandler::finished,
-            this,
-            &GameRunner::pluginHandlerFinished);
-    m_runningPlugin->run();
+    const auto filePath = m_pluginInfos.at(m_leftTurn ? 0 : 1).filePath;
+    if (filePath == s_playerPluginUrl) {
+        m_gameState = tr("%1's turn!").arg(activePlayer());
+        emit gameStateChanged();
+        m_userInputEnabled = true;
+        emit userInputEnabledChanged();
+    } else {
+        m_gameState = tr("%1 is thinking...").arg(activePlayer());
+        emit gameStateChanged();
+        m_runningPlugin.reset();
+        m_runningPlugin = std::make_unique<PluginHandler>(this,
+                                                          filePath,
+                                                          m_gameTable,
+                                                          m_leftTurn ? m_leftColor : m_rightColor);
+        connect(m_runningPlugin.get(),
+                &PluginHandler::finished,
+                this,
+                &GameRunner::pluginHandlerFinished);
+        m_runningPlugin->run();
+    }
 }
 
 bool GameRunner::applyMove(int column)
