@@ -1,0 +1,6 @@
+{
+  "name": "Predictive Strategy Plugin",
+  "version": "1.0",
+  "vendor": "ConnectFourDemo",
+  "description": "Evaluates best move an opponent could make and selects the move that leaves the opponent with worst options."
+}
